@@ -6,6 +6,18 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2027-01-01
+
+### Русский
+
+- Если Chrome не возвращает перевод, More Boosty берёт текст из встроенных словарей. Заголовок, пояснение и кнопки под видео остаются читаемыми.
+- Обновлены снимки расширения в ленте и под плеером в открытом посте.
+
+### English
+
+- When Chrome returns an empty translation, More Boosty uses its bundled English or Russian text to keep the title, notice and controls readable.
+- Updated screenshots show the extension in the feed and below the player in an open post.
+
 ## [1.1.0] - 2026-11-21
 
 ### Русский
