@@ -8,5 +8,9 @@
   "privacy_policy_url": "https://github.com/WeslyG/more-boosty/blob/main/PRIVACY.md",
   "homepage_url": "https://github.com/WeslyG/more-boosty",
   "support_url": "https://github.com/WeslyG/more-boosty/issues",
-  "screenshot": "../../docs/images/screenshot-en.png"
+  "screenshots": [
+    "../../docs/images/feed-en.png",
+    "../../docs/images/player-en.png",
+    "../../docs/images/menu-en.png"
+  ]
 }

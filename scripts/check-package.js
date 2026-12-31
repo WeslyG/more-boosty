@@ -64,9 +64,14 @@ for (const path of Object.keys(files).filter((path) => /^_locales\/[^/]+\/messag
   for (const key of ['description', 'single_purpose', 'host_permission_justification']) assert.ok(listing[key]?.trim());
   assert.equal(listing.uses_remote_code, false);
   assert.match(listing.privacy_policy_url, /^https:\/\//);
-  const screenshot = Buffer.from(await readFile(new URL('../store/' + locale + '/' + listing.screenshot, import.meta.url)));
-  assert.equal(screenshot.readUInt32BE(16), 1280);
-  assert.equal(screenshot.readUInt32BE(20), 800);
+  const views = ['feed', 'player', 'menu'];
+  assert.deepEqual(listing.screenshots, views.map((view) => `../../docs/images/${view}-${locale}.png`));
+  for (const filename of listing.screenshots) {
+    const screenshot = await readFile(new URL('../store/' + locale + '/' + filename, import.meta.url));
+    assert.equal(screenshot.toString('hex', 0, 8), '89504e470d0a1a0a', filename);
+    assert.equal(screenshot.readUInt32BE(16), 1280, filename);
+    assert.equal(screenshot.readUInt32BE(20), 800, filename);
+  }
 }
 assert.ok(files['_locales/' + manifest.default_locale + '/messages.json']);
 const permittedFiles = /^(manifest\.json|LICENSE|assets\/icon(?:24)?\.png|(?:background\/background|content\/content)\.js|content\/content\.css|_locales\/(?:en|ru)\/messages\.json)$/;

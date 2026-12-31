@@ -11,12 +11,14 @@ GitHub Release создаётся автоматически по тегу; от
 | --- | --- | --- |
 | Карточка, краткое описание и обоснование разрешений | [listing.json](../store/ru/listing.json) | [listing.json](../store/en/listing.json) |
 | Политика конфиденциальности | [PRIVACY.ru.md](../PRIVACY.ru.md) | [PRIVACY.md](../PRIVACY.md) |
-| Скриншот 1280×800 | [PNG](images/screenshot-ru.png) | [PNG](images/screenshot-en.png) |
+| Лента, 1280×800 | [PNG](images/feed-ru.png) | [PNG](images/feed-en.png) |
+| Плеер, 1280×800 | [PNG](images/player-ru.png) | [PNG](images/player-en.png) |
+| Меню качества, 1280×800 | [PNG](images/menu-ru.png) | [PNG](images/menu-en.png) |
 | Локализация расширения | [messages.json](../source/_locales/ru/messages.json) | [messages.json](../source/_locales/en/messages.json) |
 
 `source/_locales` входит в ZIP расширения. Файлы `store/*/listing.json` — подготовленные тексты
 для полей кабинета магазина, а не файлы автоматического импорта.
-Поле `screenshot` в них указывает на локальный файл.
+В поле `screenshots` указан порядок загрузки снимков для каждого языка.
 Английский язык является основным (`default_locale: en`); добавьте русский перевод карточки в кабинете.
 
 ## Подготовка

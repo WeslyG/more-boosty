@@ -7,7 +7,11 @@
 More Boosty helps you save accessible videos to watch later.
 Choose an available quality, open its link and save the file using your browser.
 
-![More Boosty video links below a Boosty player](docs/images/screenshot-en.png)
+| In the feed before requesting links | In the post after the links load |
+| :---: | :---: |
+| [![Show video links button in the feed](docs/images/feed-en.png)](docs/images/feed-en.png) | [![Quality menu and Preview button below the player](docs/images/player-en.png)](docs/images/player-en.png) |
+
+Both screenshots show [Operation Overlord, the Battle of Normandy](https://boosty.to/tyzsovet/posts/4ab42887-e3c5-4458-b7e3-9ae1c2ee0e33). Select either image to see the controls at full size.
 
 ## Features
 
@@ -42,7 +46,7 @@ If no release has been published yet, build from source as shown below.
 
 1. Open a Boosty post or dialog containing a video.
 2. Read the notice below the player and select **Show video links**.
-3. Choose a quality or **Preview**.
+3. Select **Choose quality** and pick a [resolution from the menu](docs/images/menu-en.png). To save the cover image, select **Preview**.
 4. The link opens in a new tab. If the browser plays the video, use **Save video as…**
    from its context menu.
 

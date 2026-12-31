@@ -11,12 +11,14 @@ The extension and store listing materials support both Russian and English.
 | --- | --- | --- |
 | Listing, short description and permission justification | [listing.json](../store/en/listing.json) | [listing.json](../store/ru/listing.json) |
 | Privacy policy | [PRIVACY.md](../PRIVACY.md) | [PRIVACY.ru.md](../PRIVACY.ru.md) |
-| 1280×800 screenshot | [PNG](images/screenshot-en.png) | [PNG](images/screenshot-ru.png) |
+| Feed, 1280×800 | [PNG](images/feed-en.png) | [PNG](images/feed-ru.png) |
+| Player, 1280×800 | [PNG](images/player-en.png) | [PNG](images/player-ru.png) |
+| Quality menu, 1280×800 | [PNG](images/menu-en.png) | [PNG](images/menu-ru.png) |
 | Extension localization | [messages.json](../source/_locales/en/messages.json) | [messages.json](../source/_locales/ru/messages.json) |
 
 The `source/_locales` files are included in the extension ZIP. The `store/*/listing.json` files
 contain prepared text for the store dashboard; they are not automatic import files.
-Their `screenshot` fields refer to local files.
+The `screenshots` field lists the images in upload order for each language.
 English is the default language (`default_locale: en`); add the Russian listing translation in the dashboard.
 
 ## Preparation
