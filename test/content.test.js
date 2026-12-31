@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
+import en from '../source/_locales/en/messages.json' with { type: 'json' };
+import ru from '../source/_locales/ru/messages.json' with { type: 'json' };
 import { getAccessToken, getContentMetadata, getPlayerDetails } from '../source/content/players.js';
 import { createDownloadLinks } from '../source/content/templates.js';
 
@@ -115,6 +117,34 @@ test('auth is not read and nothing is requested until the user approves this con
   assert.equal(app.window.document.querySelectorAll('.more-boosty-downloads').length, 0);
   assert.equal(app.window.document.querySelectorAll('.more-boosty-request button').length, 1);
 });
+
+for (const [language, messages, missing] of [['ru-RU', ru, ''], ['en-US', en, undefined]]) {
+  test(`panel and quality links remain labeled when Chrome returns no messages (${language})`, async (t) => {
+    const app = setup();
+    t.after(app.close);
+    app.window.chrome.i18n = { getUILanguage: () => language, getMessage: () => missing };
+    const { host } = app.addPlayer('one');
+    host.className = 'VideoBlock-scss--module_root_test';
+    app.start();
+    await app.flush();
+    await app.advance(240);
+    const panel = host.nextElementSibling;
+    const button = panel.querySelector('button');
+    assert.equal(panel.querySelector('strong').textContent, messages.extension_notice_title.message);
+    assert.equal(panel.querySelector('p').textContent, messages.privacy_notice.message);
+    assert.equal(button.textContent, messages.load_video_links.message);
+    assert.equal(app.calls.length, 0);
+    button.click();
+    assert.equal(button.textContent, messages.loading_video_links.message);
+    await app.flush();
+    assert.equal(panel.querySelector('summary').textContent, messages.video_quality.message);
+    assert.equal(panel.querySelector('.more-boosty-preview').textContent, messages.download_preview.message);
+    const labels = [...panel.querySelectorAll('a[download]')].map((link) => link.textContent);
+    assert.equal(labels.length, 6);
+    assert.ok(labels.every((label) => /\d+p$/.test(label)));
+    assert.equal(new Set(labels).size, labels.length);
+  });
+}
 
 test('multiple players get all qualities and preview, without duplicate controls or API storms', async (t) => {
   const app = setup();

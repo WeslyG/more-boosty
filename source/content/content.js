@@ -1,3 +1,5 @@
+import en from '../_locales/en/messages.json' with { type: 'json' };
+import ru from '../_locales/ru/messages.json' with { type: 'json' };
 import { getAccessToken, getContentMetadata, mountControls, getPlayerDetails } from './players.js';
 import { createDownloadLinks, createRequestPrompt, setRequestStatus } from './templates.js';
 
@@ -8,7 +10,16 @@ const videoMountDelay = 240;
 let scheduled = false;
 let retryTimer;
 
-const translate = (key, substitution) => chrome.i18n.getMessage(key, substitution);
+const translate = (key, quality) => {
+  const text = quality ? chrome.i18n.getMessage(key, quality) : chrome.i18n.getMessage(key);
+  if (text?.trim()) return text;
+
+  // Keep the disclosure and actions readable even when Chrome returns empty messages.
+  const language = chrome.i18n.getUILanguage() || navigator.language;
+  const messages = /^ru(?:[-_]|$)/i.test(language) ? ru : en;
+  const fallback = messages[key].message;
+  return quality ? fallback.replace('$QUALITY$', quality) : fallback;
+};
 
 const schedule = () => {
   if (scheduled) return;
