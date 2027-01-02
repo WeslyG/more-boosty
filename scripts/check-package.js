@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { unzipSync } from 'fflate';
+import { archive, firefox, version } from './target.js';
 
-const files = unzipSync(new Uint8Array(await readFile(new URL('../release.zip', import.meta.url))));
+const files = unzipSync(new Uint8Array(await readFile(new URL('../' + archive, import.meta.url))));
 const text = (path) => {
   assert.ok(files[path], 'Missing package file: ' + path);
   return new TextDecoder('utf-8', { fatal: true }).decode(files[path]);
 };
 const manifest = JSON.parse(text('manifest.json'));
-const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 assert.equal(manifest.manifest_version, 3);
 assert.equal(manifest.version, version);
 assert.match(version, /^\d{1,5}(\.\d{1,5}){0,3}$/);
@@ -16,8 +16,18 @@ assert.ok(version.split('.').every((part) => Number(part) <= 65535));
 assert.ok(manifest.name.length > 0 && manifest.name.length <= 75);
 assert.deepEqual(manifest.permissions ?? [], []);
 assert.deepEqual(manifest.host_permissions, ['https://api.boosty.to/*']);
-assert.equal(manifest.background.type, 'module');
-assert.equal(manifest.background.service_worker, 'background/background.js');
+if (firefox) {
+  assert.deepEqual(manifest.background, { scripts: ['background/background.js'] });
+  assert.equal(manifest.minimum_chrome_version, undefined);
+  const { gecko } = manifest.browser_specific_settings;
+  assert.equal(gecko.id, 'more-boosty@weslyg.github.io');
+  assert.equal(gecko.strict_min_version, '142.0');
+  assert.deepEqual(gecko.data_collection_permissions.required, ['authenticationInfo', 'browsingActivity', 'websiteContent']);
+} else {
+  assert.equal(manifest.browser_specific_settings, undefined);
+  assert.equal(manifest.background.type, 'module');
+  assert.equal(manifest.background.service_worker, 'background/background.js');
+}
 assert.equal(manifest.content_scripts.length, 1);
 assert.deepEqual(manifest.content_scripts[0].matches, ['https://boosty.to/*']);
 assert.equal(manifest.content_scripts[0].world ?? 'ISOLATED', 'ISOLATED');
@@ -29,7 +39,7 @@ for (const rule of ["default-src 'self'", "script-src 'self'", "object-src 'none
 }
 assert.doesNotMatch(csp, /unsafe-|https?:[^;]*script|data:/);
 const references = [
-  manifest.background.service_worker,
+  ...(manifest.background.scripts ?? [manifest.background.service_worker]),
   ...manifest.content_scripts.flatMap((entry) => [...entry.js, ...entry.css]),
   ...Object.values(manifest.icons),
 ];
@@ -81,6 +91,6 @@ for (const path of Object.keys(files)) {
   if (!path.endsWith('.js')) continue;
   const code = text(path);
   assert.doesNotMatch(code, /\beval\s*\(|\bnew\s+Function\s*\(|\bimportScripts\s*\(|\bimport\s*\(/, 'Dynamic code execution: ' + path);
-  assert.doesNotMatch(code, /sourceMappingURL|unsafe-eval|chrome\.(?:storage|cookies|history|notifications|alarms)\b/, 'Unexpected runtime capability: ' + path);
+  assert.doesNotMatch(code, /sourceMappingURL|unsafe-eval|(?:browser|chrome)\.(?:storage|cookies|history|notifications|alarms)\b/, 'Unexpected runtime capability: ' + path);
 }
 console.log('Package checks passed: MV3, narrow permissions, CSP, local code, versions, locales, PNG and ZIP structure.');

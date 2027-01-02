@@ -27,9 +27,12 @@ Save your own content or videos you have permission to download.
 
 ## Installation
 
-Install [More Boosty from the Chrome Web Store](https://chromewebstore.google.com/detail/more-boosty/cbdimpbiobgfcfhnjjnnmmbojdijlcim), then reload your Boosty tab.
+- **Chrome** — [install from the Chrome Web Store](https://chromewebstore.google.com/detail/more-boosty/cbdimpbiobgfcfhnjjnnmmbojdijlcim).
+- **Firefox 142+ on desktop** — the [Firefox Add-ons listing](https://addons.mozilla.org/en-US/firefox/addon/more-boosty1/) will be available after Mozilla approves the extension.
 
-### Manual installation
+After installation, reload your Boosty tab.
+
+### Manual installation in Chrome
 
 1. Open [GitHub Releases](https://github.com/WeslyG/more-boosty/releases) and download
    `more-boosty-vX.Y.Z.zip` from the release you want.
@@ -77,9 +80,12 @@ npm test
 npm run build
 ```
 
-Load the `distribution/` folder with **Load unpacked**.
+In Chrome, select **Load unpacked** and choose the `distribution/` folder.
 `npm run release` also creates the verified ZIP, a versioned archive, a SHA-256 checksum
 and release notes in `artifacts/`.
+
+For Firefox, run `npm run release:firefox`. This creates the unpacked extension in
+`artifacts/firefox/` and two ZIP archives for Mozilla. See the [Firefox build and testing instructions](README-firefox.md).
 
 ## Development and support
 

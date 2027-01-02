@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+### Русский
+
+- Добавлена отдельная сборка для настольного Firefox 142 и новее с выбором качества и ссылкой на превью.
+
+### English
+
+- Added a separate build for Firefox 142 and later on desktop with quality selection and a preview link.
+
 ## [1.1.1] - 2027-01-01
 
 ### Русский

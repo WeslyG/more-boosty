@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.js",
+    "release:firefox": "node scripts/build.js --firefox && node scripts/package.js --firefox && node scripts/check-package.js --firefox",
     "release": "node scripts/build.js && node scripts/package.js && node scripts/check-package.js && node scripts/prepare-release.js",
     "test": "node --test",
     "version": "node scripts/sync-version.js"

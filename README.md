@@ -27,9 +27,12 @@ More Boosty помогает сохранить доступное вам вид
 
 ## Установка
 
-Установите [More Boosty из Chrome Web Store](https://chromewebstore.google.com/detail/more-boosty/cbdimpbiobgfcfhnjjnnmmbojdijlcim), затем обновите вкладку Boosty.
+- **Chrome** — [установить из Chrome Web Store](https://chromewebstore.google.com/detail/more-boosty/cbdimpbiobgfcfhnjjnnmmbojdijlcim).
+- **Firefox 142+ на компьютере** — [страница в Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/more-boosty1/) станет доступна после одобрения Mozilla.
 
-### Установка вручную
+После установки обновите вкладку Boosty.
+
+### Установка вручную в Chrome
 
 1. Откройте [GitHub Releases](https://github.com/WeslyG/more-boosty/releases) и скачайте
    `more-boosty-vX.Y.Z.zip` из нужного выпуска.
@@ -77,9 +80,12 @@ npm test
 npm run build
 ```
 
-Установите папку `distribution/` через **Загрузить распакованное расширение**.
+В Chrome выберите папку `distribution/` через **Загрузить распакованное расширение**.
 Команда `npm run release` дополнительно создаёт проверенный ZIP, версионный архив, SHA-256
 и заметки релиза в `artifacts/`.
+
+Для Firefox выполните `npm run release:firefox`. Команда создаёт распакованное расширение
+в `artifacts/firefox/` и два ZIP-архива для Mozilla. [Как собрать и проверить расширение для Firefox](README-firefox.md).
 
 ## Разработка и поддержка
 
